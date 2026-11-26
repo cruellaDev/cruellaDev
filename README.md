@@ -69,7 +69,7 @@ Here are some ideas to get you started:
 
 **기여 내용**
 
-운영환경에서 Kafka Consumer는 정상적으로 동작하고 있었지만, 특정 파티션의 메시지 소비만 영구적으로 중단되는 문제를 경험했습니다.
+Spring Kafka의 배치 메시지 처리 과정에서 Acknowledgment.nack()과 Cooperative Rebalance가 겹칠 경우, 특정 파티션의 메시지 소비가 영구적으로 중단될 수 있는 문제를 분석하고 수정했습니다.
 
 원인을 분석하는 과정에서 `Acknowledgment.nack()`으로 인한 일시 중지와 Cooperative Rebalance가 겹칠 때, Spring Kafka 내부의 `pausedForNack` 상태 관리에 문제가 발생할 수 있음을 확인했습니다.
 
