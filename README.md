@@ -57,7 +57,28 @@ Here are some ideas to get you started:
   <img src="https://static.spartacodingclub.kr/hanghae99/plus/completion/badge_black.svg" />
 </a>
 
+---
 
+### Open Source Contributions
 
+**Spring for Apache Kafka** — [Fix stuck nack pause after cooperative rebalance](https://github.com/spring-projects/spring-kafka/commit/34e2393dbc27d578808c5bc87e1373b349f12d10)
+
+- Identified a Kafka consumer liveness issue triggered by overlapping `nack()` calls and cooperative rebalancing.
+- Contributed a fix for partition pause ownership and regression tests.
+- **Accepted upstream**, with fixes applied to `main`, `4.1.x`, and `4.0.x`.
+
+**기여 내용**
+
+운영환경에서 Kafka Consumer는 정상적으로 동작하고 있었지만, 특정 파티션의 메시지 소비만 영구적으로 중단되는 문제를 경험했습니다.
+
+원인을 분석하는 과정에서 `Acknowledgment.nack()`으로 인한 일시 중지와 Cooperative Rebalance가 겹칠 때, Spring Kafka 내부의 `pausedForNack` 상태 관리에 문제가 발생할 수 있음을 확인했습니다.
+
+기존 구현에서는 중첩된 `nack()` 호출로 인해 이전에 일시 중지한 파티션이 재개 대상에서 누락될 수 있었습니다.
+
+이를 해결하기 위해 기존 nack이 소유한 파티션의 pause 상태를 보존하고, 리밸런싱 중 새롭게 할당된 파티션도 활성 nack 대기 상태에 포함하도록 수정했습니다. Mockito 및 Embedded Kafka를 활용해 수정 전후 동작을 검증했습니다.
+
+**해당 수정안은 Spring Kafka 메인테이너에 의해 공식 저장소에 반영되었으며, `main`, `4.1.x`, `4.0.x` 브랜치에 적용되었습니다.**
+
+[Original PR #4980](https://github.com/spring-projects/spring-kafka/pull/4980) · [Upstream Commit](https://github.com/spring-projects/spring-kafka/commit/34e2393dbc27d578808c5bc87e1373b349f12d10)
 
 
