@@ -51,6 +51,8 @@ Here are some ideas to get you started:
 
 **Spring for Apache Kafka** — [Fix stuck nack pause after cooperative rebalance](https://github.com/spring-projects/spring-kafka/commit/34e2393dbc27d578808c5bc87e1373b349f12d10)
 
+[Technical Case Study (한국어 / English Summary)](contributions/spring-kafka/4980-nack-cooperative-rebalance.md)
+
 ---
 
 ### 🚀 Badges
